@@ -5,7 +5,7 @@ and a Lua API. With the extension built in, the browser SDK pushes results strai
 the module falls back to polling `html5.run` every 50 ms. Outside HTML5 a Lua simulator answers. All code is our own; no third-party Defold
 extension was read or reused, so no attribution is required.
 
-Version 1.8.1 (written against the JavaScript SDK `@zoko/sdk` 1.8.1). Changes: [CHANGELOG.md](./CHANGELOG.md).
+Version 1.10.0 (written against the JavaScript SDK `@zoko/sdk` 1.10.0). Changes: [CHANGELOG.md](./CHANGELOG.md).
 Status: checked with the official build tool for Defold 1.14.1. The project resolves the library and bundles for the
 web, the Lua module and JavaScript library pass every call in a browser against the SDK's local mode, and the C++ file
 compiles against the 1.14.1 headers. The native extension itself has not been through the engine's build server, and
@@ -16,6 +16,8 @@ version and the exact error to developer support.
 
 | Wrapper | ZokoGames SDK |
 |---|---|
+| 1.10.0 | @zoko/sdk 1.10.0 |
+| 1.9.0 | @zoko/sdk 1.9.0 |
 | 1.8.1 | @zoko/sdk 1.8.1 |
 | 1.8.0 | @zoko/sdk 1.8.0 |
 | 1.7.0 | @zoko/sdk 1.7.0 |
@@ -199,6 +201,7 @@ Every member of the JavaScript SDK is available. Names follow Lua snake_case: `S
 | `achievements.list` | `zoko.achievements.list(callback)` | `callback(err, achievements)`: array of `{ key, name, description, iconUrl, points, hidden, unlocked, unlockedAt }`. |
 | `achievements.unlock` | `zoko.achievements.unlock(key, callback)` | `callback(err, result)` with `{ ok = true, unlocked, achievement }` or `{ ok = false, reason }` (`guest`, `not_found`, `not_live`, `rate_limited`, `error`); `invalidArgument` for a malformed key. |
 | `achievements.onUnlock` | `zoko.achievements.on_unlock(fn)`, `zoko.achievements.remove_unlock_listener(fn)` | `fn(achievement)`. |
+| `debug.integrationReport` | Not wrapped in Lua: the summary prints to the browser console by itself | SDK 1.9.0. Local mode and `?sdk_debug=true` only; the browser console shows the analytics integration check a few seconds after the last call. |
 
 
 ## Room data channel
@@ -272,7 +275,7 @@ Every failure carries a code and a message (the `err` table `{ code, message, co
 | `other` | Any other failure; read the message. |
 | `purchaseCancelled` | The player closed the checkout. |
 | `purchaseInProgress` | A purchase is already running. |
-| `purchaseInitFailed` | The checkout could not be opened (for example an unknown item id). |
+| `purchaseInitFailed` | The checkout could not be opened (for example an unknown item id). When the payment may still go through (SDK 1.10.0: checkout closed or timed out before the payment was confirmed, or a coin purchase got no answer), `err.pending` is `true` (nil otherwise): read the inventory again shortly and do not ask the player to buy again. |
 | `rateLimited` | Friends were requested more often than every 250 ms. |
 | `requestInProgress` | A request of the same kind is already running. |
 | `sdkDisabled` | The SDK is disabled where the game is embedded. |

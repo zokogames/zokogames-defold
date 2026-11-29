@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 (2026-11-29)
+
+- Written against JavaScript SDK 1.10.0: a rejected `store.buyItem` carries `pending: true` when the payment may still go through; `err.pending` is `true` (nil otherwise) on that error. Additive.
+
+## 1.9.0 (2026-11-26)
+
+- Written against JavaScript SDK 1.9.0 (adds `SDK.debug.integrationReport()`, local mode and `?sdk_debug=true` only); no wrapper API change.
+
 ## 1.8.1 (2026-11-26)
 
 - Written against JavaScript SDK 1.8.1 (scores sealed on the portal's clock); no API change.

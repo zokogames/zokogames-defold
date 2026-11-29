@@ -25,7 +25,8 @@
    * engine answers with game.answerScreenshot {dataUrl} (a data:image/... URL, or null when it cannot capture; the SDK waits 3 s);
    * data.mirrorLocalStorage {keys?, prefix?, pattern?} (+ data.stopMirrorLocalStorage), failures arrive as the global event mirrorError.
    * SDK 1.7.0: data.mirrorIndexedDB {databases?} resolves after the restore (+ data.stopMirrorIndexedDB); init snapshot carries gameId.
-   * Errors are always plain { code, message, containerId? } objects.
+   * Errors are always plain { code, message, containerId?, pending? } objects (pending: store.buyItem, SDK 1.10.0: the
+   * payment may still go through, so re-read the inventory instead of offering the purchase again).
    * Banner rectangles arrive as normalised { nx, ny, nw, nh } (0..1, top-left origin,
    * relative to the game canvas) and are mapped to a fixed-position container <div>.
    * Calls that show portal UI over the game (ad.requestAd, user.showAuthPrompt, user.showAccountLinkPrompt, store.buyItem) give
@@ -49,6 +50,7 @@
       if (e && typeof e.code === 'string') {
         var o = { code: e.code, message: String(e.message || e.code) };
         if (typeof e.containerId === 'string') o.containerId = e.containerId;
+        if (e.pending === true) o.pending = true;
         return o;
       }
       return { code: 'other', message: e && e.message ? String(e.message) : String(e) };
